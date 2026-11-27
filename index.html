@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111a2d">
+<meta name="description" content="سام هوشمند؛ گفت‌وگو، ریاضی و دانستنی‌ها">
+<link rel="manifest" href="manifest.webmanifest">
+<title>سام هوشمند</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121b30;--line:#283753;--txt:#eef3ff;--muted:#9eacc7;--a:#8190ff;--b:#42d8bd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24396a,#0b1020 58%);font-family:Tahoma,Arial,sans-serif;color:var(--txt);min-height:100vh;display:grid;place-items:center;padding:10px}
+.app{width:min(940px,100%);height:min(940px,calc(100dvh - 20px));min-height:580px;background:#10192bef;border:1px solid var(--line);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 25px 80px #0009}
+header{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}.logo{height:44px;width:44px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;color:#071321;font-size:25px;font-weight:bold}
+h1{font-size:17px;margin:0 0 5px}.sub{font-size:11px;color:var(--muted)}.online{margin-right:auto;color:#75e5c6;font-size:11px}
+main{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:13px}
+.welcome{text-align:center;margin:auto;max-width:590px}.orb{font-size:54px;color:#aab6ff}.welcome h2{font-size:24px;margin:5px}.welcome p{color:var(--muted);line-height:2;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}.chips button,.install{background:#1a2944;border:1px solid #344666;color:#e4ebff;padding:10px 13px;border-radius:18px;cursor:pointer;font:12px Tahoma}
+.msg{max-width:88%;padding:13px 16px;border-radius:17px;line-height:1.95;white-space:pre-wrap;font-size:13px;overflow-wrap:anywhere}.bot{align-self:flex-start;background:#1a2942;border:1px solid #2b3d5d;border-top-right-radius:5px}.user{align-self:flex-end;background:linear-gradient(135deg,#596fe5,#4656bd);border-top-left-radius:5px}
+.typing{color:#aab6d0;font-size:12px;align-self:flex-start;padding:4px 10px}.foot{font-size:10px;color:#8391ad;text-align:center;padding:0 10px 8px}
+form{display:flex;gap:9px;padding:14px 16px max(18px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#0e1728}
+textarea{flex:1;min-height:49px;max-height:120px;resize:none;background:#192640;color:var(--txt);border:1px solid #344563;border-radius:15px;padding:14px;font:13px Tahoma;outline:none}
+textarea:focus{border-color:var(--a)}form button{width:53px;border:0;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));font-size:21px;color:#071321;cursor:pointer}
+.top-actions{display:flex;gap:8px;align-items:center}.install{padding:8px 10px}
+@media(max-width:560px){body{padding:0}.app{height:100dvh;min-height:500px;border-radius:0;border:0}.msg{max-width:95%}.online{display:none}header{padding:12px 15px}main{padding:14px}}
+</style></head><body><div class="app">
+<header><div class="logo">✦</div><div><h1>سام هوشمند</h1><div class="sub">دستیار فارسی برای گفت‌وگو و یادگیری</div></div><div class="top-actions"><button class="install" id="installBtn" hidden>نصب برنامه</button><div class="online">● آماده‌ام</div></div></header>
+<main id="chat"><section class="welcome" id="welcome"><div class="orb">✧</div><h2>سلام! من سام هوشمندم</h2><p>می‌تونیم درباره‌ی فوتبال، رونالدو، ریاضی، میوه‌ها، حیوانات، فضا و کلی چیز دیگه حرف بزنیم. برای شروع یکی از موضوع‌ها رو انتخاب کن یا سؤالت رو بنویس.</p>
+<div class="chips">
+<button data-q="رونالدو چند توپ طلا برده؟">⚽ رونالدو</button><button data-q="جدول ضرب ۷ رو توضیح بده">✖️ جدول ضرب</button><button data-q="تقسیم ۸۱ بر ۹ رو مرحله به مرحله توضیح بده">➗ تقسیم</button><button data-q="خواص موز چیه؟">🍌 میوه‌ها</button><button data-q="چرا آسمون آبیه؟">🌌 علم و فضا</button>
+</div></section></main>
+<div class="foot">برای پاسخ‌های زنده و دانش گسترده باید این برنامه به یک سرویس هوش مصنوعی امن وصل شود.</div>
+<form id="form"><textarea id="prompt" rows="1" placeholder="هر سؤالی داری بنویس..." required></textarea><button type="submit" aria-label="ارسال">➤</button></form>
+</div>
+<script>
+const chat=document.getElementById('chat'),form=document.getElementById('form'),input=document.getElementById('prompt');
+function norm(s){const fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';return s.replace(/[۰-۹]/g,d=>String(fa.indexOf(d))).replace(/[٠-٩]/g,d=>String(ar.indexOf(d))).replace(/[٫،]/g,'.').replace(/[−–]/g,'-').replace(/×/g,'*').replace(/÷/g,'/');}
+function solve(q){
+ let s=norm(q).toLowerCase();
+ const words={'صفر':'0','یک':'1','يک':'1','دو':'2','سه':'3','چهار':'4','پنج':'5','شش':'6','شیش':'6','هفت':'7','هشت':'8','نه':'9','ده':'10','یازده':'11','دوازده':'12','سیزده':'13','چهارده':'14','پانزده':'15','شانزده':'16','هفده':'17','هجده':'18','نوزده':'19','بیست':'20'};
+ for(const [w,n] of Object.entries(words)) s=s.replace(new RegExp(w,'g'),n);
+ s=s.replace(/حاصل\s*(عبارت)?|حساب\s*کن|محاسبه\s*کن|توضیح\s*بده|توضیح\s*ده|مرحله\s*به\s*مرحله|لطفاً?|جواب|چقدر|میشه|می\s*شه|رو|را|تقسیم|ضرب|جمع|تفریق/g,' ')
+  .replace(/به\s*علاوه|بعلاوه/g,'+').replace(/منهای|منها/g,'-')
+  .replace(/ضرب\s*در|ضربدر/g,'*').replace(/تقسیم\s*بر|تقسیمبر|بر/g,'/')
+  .replace(/به\s*توان/g,'^').replace(/[؟?]/g,'').replace(/\s+/g,'').replace(/,/g,'.');
+ if(!/[0-9]/.test(s)||!/^[0-9+\-*/^().%]+$/.test(s))return null;
+ let i=0;
+ function primary(){if(s[i]==='+'){i++;return primary()}if(s[i]==='-'){i++;return-primary()}if(s[i]==='('){i++;let v=expr();if(s[i++]!==')')throw Error('پرانتز ناقص است');return v}let st=i;while(/[0-9.]/.test(s[i]||'')&&i<s.length)i++;if(st===i)throw Error('عدد پیدا نشد');return Number(s.slice(st,i))}
+ function power(){let a=primary();if(s[i]==='^'){i++;a=Math.pow(a,power())}return a}
+ function term(){let a=power();while(['*','/','%'].includes(s[i])){let op=s[i++],b=power();if((op==='/'||op==='%')&&b===0)throw Error('تقسیم بر صفر تعریف نشده است');a=op==='*'?a*b:op==='/'?a/b:a%b}return a}
+ function expr(){let a=term();while(s[i]==='+'||s[i]==='-'){let op=s[i++],b=term();a=op==='+'?a+b:a-b}return a}
+ try{let n=expr();if(i!==s.length||!Number.isFinite(n))return null;return {s,n}}catch(e){return {error:e.message}}
+}
+function mathReply(q){
+ let r=solve(q);if(!r)return null;if(r.error)return 'برای حل این عبارت: '+r.error+'؛ لطفاً عبارت رو واضح‌تر بنویس.';
+ let n=Number.isInteger(r.n)?String(r.n):String(Number(r.n.toPrecision(12)));
+ let explanation='';
+ if(/[+]/.test(r.s))explanation='جمع یعنی مقدارها رو با هم ترکیب می‌کنیم. مثلاً اگر ۲ سیب داشته باشی و ۲ سیب دیگه بگیری، روی‌هم ۴ سیب داری.';
+ if(/-/.test(r.s))explanation='تفریق یعنی از یک مقدار، مقدار دیگری کم کنیم. مثلاً ۹ منهای ۴ یعنی از ۹ تا، ۴ تا برداریم؛ ۵ تا می‌ماند.';
+ if(/[*]/.test(r.s))explanation='ضرب یعنی جمع تکراری. مثلاً ۳ × ۴ یعنی ۳ گروه چهارتایی: ۴ + ۴ + ۴ = ۱۲.';
+ if(r.s.includes('/'))explanation='تقسیم یعنی چیزی را به قسمت‌های مساوی تقسیم کنیم. مثلاً ۱۲ ÷ ۳ یعنی ۱۲ را بین ۳ گروه مساوی پخش کنیم؛ هر گروه ۴ تا می‌گیرد.';
+ if(r.s.includes('^'))explanation='توان یعنی عدد را چند بار در خودش ضرب کنیم. مثلاً ۳ به توان ۲ یعنی ۳ × ۳ = ۹.';
+ return 'جواب: '+n+' ✅\n\nتوضیح:\n'+(explanation||'عبارت را طبق ترتیب عملیات حساب کردم: اول پرانتزها، بعد توان، سپس ضرب و تقسیم، و در پایان جمع و تفریق.')+'\n\nدوست داری یک مثال دیگه هم با هم حل کنیم؟';
+}
+function answer(q){
+ const s=q.toLowerCase();
+ const m=mathReply(q);if(m)return m;
+ if(/جدول ضرب/.test(s))return 'جدول ضرب یعنی چند گروه مساوی را سریع حساب کنیم. مثلاً جدول ضرب ۷:\n۷×۱=۷\n۷×۲=۱۴\n۷×۳=۲۱\n۷×۴=۲۸\n۷×۵=۳۵\n۷×۶=۴۲\n۷×۷=۴۹\n۷×۸=۵۶\n۷×۹=۶۳\n۷×۱۰=۷۰\n\nمثلاً ۷×۴ یعنی ۷+۷+۷+۷=۲۸. اگر بخوای، جدول ضرب عدد دیگری رو هم توضیح می‌دم.';
+ if(/رونالدو/.test(s)&&/توپ طلا|بالون دور|ballon/.test(s))return 'کریستیانو رونالدو ۵ بار برنده‌ی جایزه‌ی توپ طلا شده است: ۲۰۰۸، ۲۰۱۳، ۲۰۱۴، ۲۰۱۶ و ۲۰۱۷. 🏆';
+ if(/رونالدو/.test(s)&&/چند سال|سن|عمر/.test(s))return 'کریستیانو رونالدو در ۵ فوریهٔ ۱۹۸۵ به دنیا آمده است. در تاریخ ۲۱ نوامبر ۲۰۲۶، او ۴۱ ساله است. 🎂';
+ if(/رونالدو|کریستیانو/.test(s))return 'کریستیانو رونالدو فوتبالیست پرتغالی و یکی از پرافتخارترین بازیکنان تاریخ است. او به گل‌زنی، پرش‌های بلند، ضربات سر و تمرین منظم معروف است. دوست داری درباره‌ی سن، توپ طلاها، تیم‌ها یا رکوردهایش بدونی؟';
+ if(/مسی/.test(s)&&/رونالدو/.test(s))return 'رونالدو و مسی هر دو بازیکنان بزرگی‌اند، اما سبکشان فرق دارد: رونالدو به قدرت بدنی و تمام‌کنندگی معروف است؛ مسی به دریبل، کنترل توپ و پاس‌های خلاقانه.';
+ if(/مسی|لیونل/.test(s))return 'لیونل مسی فوتبالیست آرژانتینی است که به دریبل‌های ظریف، کنترل توپ و پاس‌های خلاقانه معروف است. او با آرژانتین قهرمان جام جهانی ۲۰۲۲ شد.';
+ if(/موز/.test(s))return '🍌 موز منبع پتاسیم، ویتامین B6 و فیبر است. می‌تواند یک میان‌وعده‌ی ساده و انرژی‌بخش باشد.';
+ if(/سیب/.test(s))return '🍎 سیب آب و فیبر دارد و با پوست شسته‌شده هم می‌توان آن را خورد.';
+ if(/پرتقال/.test(s))return '🍊 پرتقال منبع ویتامین C و آب است. خوردن خود میوه فیبر بیشتری از آبمیوه می‌رساند.';
+ if(/میوه/.test(s))return 'میوه‌ها مواد مغذی گوناگونی مثل فیبر، ویتامین‌ها و آب دارند. اسم یک میوه رو بگو تا درباره‌اش توضیح بدم. 🍉';
+ if(/آسمان|آسمون|فضا|سیاره|خورشید/.test(s))return 'نور خورشید از رنگ‌های گوناگون تشکیل شده. مولکول‌های هوا نور آبی را بیشتر در جهات مختلف پخش می‌کنند؛ برای همین آسمان در روز آبی دیده می‌شود. 🌌';
+ if(/سلام|درود|خوبی/.test(s))return 'سلام! 😊 چه چیزی دوست داری با هم یاد بگیریم؟';
+ return 'سؤال خوبیه! این نسخه چند پاسخ دانستنی و یک حل‌کننده‌ی محاسبات پایه دارد. برای اینکه مثل ChatGPT درباره‌ی موضوعات تازه تحقیق کند، توضیح‌های طولانی بدهد و اطلاعات به‌روز داشته باشد، باید به یک مدل هوش مصنوعی آنلاین از طریق سرور امن متصل شود.';
+}
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function send(q){q=q.trim();if(!q)return;document.getElementById('welcome')?.remove();add(q,'user');input.value='';let t=document.createElement('div');t.className='typing';t.textContent='دارم فکر می‌کنم...';chat.appendChild(t);setTimeout(()=>{t.remove();add(answer(q),'bot')},350);}
+form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.q)));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+let deferredPrompt;const installBtn=document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.hidden=false});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.hidden=true});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
